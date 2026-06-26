@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Train with Logic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Device Wrapper -->
+    <div id="app-shell">
+
+        <!-- ==================== VIEW 1: PHONE LOGIN ==================== -->
+        <div id="login-view" class="view active">
+            <div class="login-hero-banner" style="background-image: url('hero-banner.jpg')"></div>
+            <div class="login-content">
+                <h1 class="login-title">Train with Logic</h1>
+                <p class="login-subtitle">Power • Discipline • Results</p>
+                
+                <!-- Step 1: Phone input -->
+                <div id="login-step-phone">
+                    <div class="form-group">
+                        <label for="login-phone">Mobile Number</label>
+                        <input type="tel" id="login-phone" class="input-field" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    <button id="btn-send-otp" class="btn-primary">
+                        Send OTP Code
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">Demo Mode: Enter any number, e.g. +1987654321</p>
+                </div>
+
+                <!-- Step 2: OTP input -->
+                <div id="login-step-otp" style="display: none;">
+                    <div class="form-group">
+                        <label style="text-align: center; display: block;">Enter 6-Digit OTP</label>
+                        <div class="otp-container">
+                            <input type="text" maxlength="1" class="otp-input" data-index="0" autofocus>
+                            <input type="text" maxlength="1" class="otp-input" data-index="1">
+                            <input type="text" maxlength="1" class="otp-input" data-index="2">
+                            <input type="text" maxlength="1" class="otp-input" data-index="3">
+                            <input type="text" maxlength="1" class="otp-input" data-index="4">
+                            <input type="text" maxlength="1" class="otp-input" data-index="5">
+                        </div>
+                    </div>
+                    <button id="btn-verify-otp" class="btn-primary">
+                        Verify OTP
+                    </button>
+                    <button id="btn-back-phone" class="btn-secondary" style="margin-top: 12px;">
+                        Back to Phone
+                    </button>
+                    <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">Demo Mode: Enter any 6 digits (e.g. 123456)</p>
+                </div>
+
+                <!-- Step 3: Registration Profile -->
+                <div id="login-step-register" style="display: none;">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="input-field" placeholder="e.g. Alisha" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>I am a:</label>
+                        <div class="role-selector">
+                            <div class="role-option selected" data-role="client">
+                                <span class="role-icon">🏃‍♀️</span>
+                                <span class="role-label">Client</span>
+                            </div>
+                            <div class="role-option" data-role="coach">
+                                <span class="role-icon">💪</span>
+                                <span class="role-label">Coach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-complete-register" class="btn-primary">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: COACH DASHBOARD ==================== -->
+        <div id="coach-dashboard-view" class="view">
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="brand">
+                    <div class="brand-logo">L</div>
+                    <span class="brand-name">Train with Logic</span>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-coach-settings" class="icon-btn" title="Firebase Config">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <button class="icon-btn btn-logout" title="Log Out">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="scroll-container">
+                <!-- Coach Header Card -->
+                <div class="glass-card coach-header-card">
+                    <h2 id="coach-welcome-title" class="display-title">Coach Logan</h2>
+                    <p style="margin-top: 4px;">Monitor your client compliance in real-time below.</p>
+                </div>
+
+                <div class="checklist-section-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Client Compliance
+                </div>
+
+                <!-- Client compliance list row -->
+                <div id="coach-client-list" class="client-row">
+                    <!-- Dynamic client compliance cards rendered here -->
+                </div>
+            </div>
+
+            <!-- Floating Action Button to add client -->
+            <button id="btn-add-client-modal" class="fab-btn" title="Add Client">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+        </div>
+
+        <!-- ==================== VIEW 3: CLIENT DASHBOARD ==================== -->
+        <div id="client-dashboard-view" class="view">
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="brand">
+                    <div class="brand-logo">L</div>
+                    <span class="brand-name">Train with Logic</span>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-client-settings" class="icon-btn" title="Firebase Config">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <button class="icon-btn btn-logout" title="Log Out">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="scroll-container">
+                <!-- Welcome Section -->
+                <div class="client-welcome-section">
+                    <h2 class="client-welcome-title display-title" id="client-welcome-name">Good Morning Alisha</h2>
+                    <div class="client-welcome-subtitle">Here is your daily check-in checklist.</div>
+                </div>
+
+                <!-- Today's Progress Ring Widget -->
+                <div class="glass-card progress-card">
+                    <div class="progress-info">
+                        <h3>Today's Adherence</h3>
+                        <p id="progress-adherence-desc">Finish tasks to reach 100%</p>
+                    </div>
+                    <div class="progress-radial-container">
+                        <svg class="progress-svg">
+                            <circle class="progress-track" cx="45" cy="45" r="40"></circle>
+                            <circle id="client-progress-circle" class="progress-fill" cx="45" cy="45" r="40"></circle>
+                        </svg>
+                        <div id="client-progress-text" class="progress-text">0%</div>
+                    </div>
+                </div>
+
+                <!-- Diet Checklist -->
+                <div class="checklist-section-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Today's Diet
+                </div>
+                <div class="checklist-card glass-card">
+                    <!-- Breakfast -->
+                    <div class="checklist-item" id="client-item-breakfast">
+                        <div class="custom-checkbox">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-title">Breakfast</div>
+                            <div class="item-desc" id="client-desc-breakfast">Not assigned yet</div>
+                        </div>
+                    </div>
+
+                    <!-- Lunch -->
+                    <div class="checklist-item" id="client-item-lunch">
+                        <div class="custom-checkbox">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-title">Lunch</div>
+                            <div class="item-desc" id="client-desc-lunch">Not assigned yet</div>
+                        </div>
+                    </div>
+
+                    <!-- Dinner -->
+                    <div class="checklist-item" id="client-item-dinner">
+                        <div class="custom-checkbox">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-title">Dinner</div>
+                            <div class="item-desc" id="client-desc-dinner">Not assigned yet</div>
+                        </div>
+                    </div>
+
+                    <!-- Snacks -->
+                    <div class="checklist-item" id="client-item-snacks">
+                        <div class="custom-checkbox">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-title">Snacks</div>
+                            <div class="item-desc" id="client-desc-snacks">Not assigned yet</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Checklist -->
+                <div class="checklist-section-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2" ry="2"/><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2M6 17v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/></svg>
+                    Today's Workout
+                </div>
+                <div class="checklist-card glass-card">
+                    <div class="checklist-item" id="client-item-workout">
+                        <div class="custom-checkbox">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-title">Workout</div>
+                            <div class="item-desc" id="client-desc-workout">Not assigned yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar for Client -->
+            <nav class="app-nav">
+                <div class="nav-item active" id="nav-client-home">
+                    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Home
+                </div>
+                <div class="nav-item" id="nav-client-chat">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Chat
+                </div>
+            </nav>
+        </div>
+
+        <!-- ==================== VIEW 4: PLAN EDITOR ==================== -->
+        <div id="plan-editor-view" class="view">
+            <header class="app-header">
+                <div class="brand">
+                    <button id="btn-back-coach-dash" class="icon-btn" style="margin-right: 8px;" title="Go Back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <span class="brand-name">Assign Plan</span>
+                </div>
+            </header>
+
+            <div class="scroll-container">
+                <h2 class="plan-editor-title display-title" id="plan-editor-client-name" style="margin-bottom: 8px;">Assign Plan for Client</h2>
+                
+                <!-- AI Assist Box -->
+                <div class="glass-card" style="border-left: 4px solid var(--color-warning); margin-bottom: 24px; padding: 16px;">
+                    <h4 style="font-size: 0.8rem; letter-spacing: 0.8px; color: var(--color-warning); margin-bottom: 10px;">⚡ AI MEAL ASSISTANT</h4>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <textarea id="ai-parse-input" class="input-field" style="height: 60px; font-size: 0.85rem;" placeholder="e.g. '150g chicken breast with 200g white rice and salad'"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <select id="ai-parse-meal-select" class="input-field" style="padding: 10px; font-size: 0.85rem; width: 140px; border-radius: 8px;">
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch" selected>Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snacks">Snacks</option>
+                        </select>
+                        <button id="btn-ai-parse" class="btn-primary" style="padding: 10px 14px; font-size: 0.8rem; border-radius: 8px; width: auto;">
+                            Parse & Load
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meal Builders -->
+                <div id="meal-builders-container">
+                    <!-- Breakfast Builder -->
+                    <div class="glass-card meal-builder-card" data-meal="breakfast">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="font-size: 1.1rem; color: var(--text-primary);">🍳 Breakfast</h3>
+                            <span class="meal-kcal-badge" id="breakfast-kcal-total" style="font-family: var(--font-display); font-size: 1rem; color: var(--color-primary);">0 kcal</span>
+                        </div>
+                        <div class="form-group" style="position: relative; margin-bottom: 12px;">
+                            <input type="text" class="input-field food-search-input" placeholder="Add food (e.g. oats, banana)..." autocomplete="off">
+                            <div class="autocomplete-dropdown" style="display: none;"></div>
+                        </div>
+                        <div class="added-foods-list">
+                            <!-- Added items will be rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Lunch Builder -->
+                    <div class="glass-card meal-builder-card" data-meal="lunch">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="font-size: 1.1rem; color: var(--text-primary);">🍗 Lunch</h3>
+                            <span class="meal-kcal-badge" id="lunch-kcal-total" style="font-family: var(--font-display); font-size: 1rem; color: var(--color-primary);">0 kcal</span>
+                        </div>
+                        <div class="form-group" style="position: relative; margin-bottom: 12px;">
+                            <input type="text" class="input-field food-search-input" placeholder="Add food (e.g. chicken breast)..." autocomplete="off">
+                            <div class="autocomplete-dropdown" style="display: none;"></div>
+                        </div>
+                        <div class="added-foods-list">
+                            <!-- Added items -->
+                        </div>
+                    </div>
+
+                    <!-- Dinner Builder -->
+                    <div class="glass-card meal-builder-card" data-meal="dinner">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="font-size: 1.1rem; color: var(--text-primary);">🥗 Dinner</h3>
+                            <span class="meal-kcal-badge" id="dinner-kcal-total" style="font-family: var(--font-display); font-size: 1rem; color: var(--color-primary);">0 kcal</span>
+                        </div>
+                        <div class="form-group" style="position: relative; margin-bottom: 12px;">
+                            <input type="text" class="input-field food-search-input" placeholder="Add food (e.g. salmon, salad)..." autocomplete="off">
+                            <div class="autocomplete-dropdown" style="display: none;"></div>
+                        </div>
+                        <div class="added-foods-list">
+                            <!-- Added items -->
+                        </div>
+                    </div>
+
+                    <!-- Snacks Builder -->
+                    <div class="glass-card meal-builder-card" data-meal="snacks">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="font-size: 1.1rem; color: var(--text-primary);">🍎 Snacks</h3>
+                            <span class="meal-kcal-badge" id="snacks-kcal-total" style="font-family: var(--font-display); font-size: 1rem; color: var(--color-primary);">0 kcal</span>
+                        </div>
+                        <div class="form-group" style="position: relative; margin-bottom: 12px;">
+                            <input type="text" class="input-field food-search-input" placeholder="Add food (e.g. almonds, apple)..." autocomplete="off">
+                            <div class="autocomplete-dropdown" style="display: none;"></div>
+                        </div>
+                        <div class="added-foods-list">
+                            <!-- Added items -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Editor -->
+                <div class="glass-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 14px;">🏋️ Workout Plan</h3>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea id="plan-workout" class="input-field" style="height: 100px; resize: none;" placeholder="e.g. Push Day: Squats 4x8, Bench press 3x10..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Daily Summary Panel -->
+                <div class="glass-card" style="border-top: 4px solid var(--color-primary);">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 16px;">📊 Daily Nutrition Summary</h3>
+                    <div class="daily-summary-table-wrapper" style="overflow-x: auto;">
+                        <table class="daily-summary-table" style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border-divider); color: var(--text-muted); text-transform: uppercase; font-family: var(--font-heading); font-size: 0.7rem; letter-spacing: 0.5px;">
+                                    <th style="padding: 8px 4px;">Meal</th>
+                                    <th style="padding: 8px 4px; text-align: right;">Kcal</th>
+                                    <th style="padding: 8px 4px; text-align: right;">Prot</th>
+                                    <th style="padding: 8px 4px; text-align: right;">Carb</th>
+                                    <th style="padding: 8px 4px; text-align: right;">Fat</th>
+                                    <th style="padding: 8px 4px; text-align: right;">Fib</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="summary-breakfast-row" style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                                    <td style="padding: 8px 4px; font-weight: 600;">Breakfast</td>
+                                    <td id="sum-b-kcal" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0</td>
+                                    <td id="sum-b-prot" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-b-carb" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-b-fat" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-b-fib" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                </tr>
+                                <tr id="summary-lunch-row" style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                                    <td style="padding: 8px 4px; font-weight: 600;">Lunch</td>
+                                    <td id="sum-l-kcal" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0</td>
+                                    <td id="sum-l-prot" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-l-carb" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-l-fat" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-l-fib" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                </tr>
+                                <tr id="summary-dinner-row" style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                                    <td style="padding: 8px 4px; font-weight: 600;">Dinner</td>
+                                    <td id="sum-d-kcal" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0</td>
+                                    <td id="sum-d-prot" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-d-carb" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-d-fat" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-d-fib" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                </tr>
+                                <tr id="summary-snacks-row" style="border-bottom: 1px solid var(--border-divider);">
+                                    <td style="padding: 8px 4px; font-weight: 600;">Snacks</td>
+                                    <td id="sum-s-kcal" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0</td>
+                                    <td id="sum-s-prot" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-s-carb" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-s-fat" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                    <td id="sum-s-fib" style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">0g</td>
+                                </tr>
+                                <tr style="font-weight: 700; color: var(--color-primary); font-size: 0.9rem;">
+                                    <td style="padding: 10px 4px;">DAILY TOTAL</td>
+                                    <td id="sum-total-kcal" style="padding: 10px 4px; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">0</td>
+                                    <td id="sum-total-prot" style="padding: 10px 4px; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">0g</td>
+                                    <td id="sum-total-carb" style="padding: 10px 4px; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">0g</td>
+                                    <td id="sum-total-fat" style="padding: 10px 4px; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">0g</td>
+                                    <td id="sum-total-fib" style="padding: 10px 4px; text-align: right; font-family: var(--font-display); font-size: 1.1rem;">0g</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <button id="btn-save-plan" class="btn-primary" style="margin-bottom: 40px; font-size: 1rem; padding: 16px;">
+                    Save Assigned Plan
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 5: CHAT VIEW ==================== -->
+        <div id="chat-view" class="view">
+            <header class="app-header">
+                <div class="brand">
+                    <button id="btn-back-chat" class="icon-btn" style="margin-right: 8px;" title="Go Back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <div>
+                        <h4 id="chat-partner-name" class="display-title" style="font-size: 1.25rem; font-weight: normal; letter-spacing: 0.5px;">Coach Logan</h4>
+                        <span id="chat-partner-status" style="font-size: 0.75rem; color: var(--color-success); display: flex; align-items: center; gap: 4px;">
+                            <span style="width: 6px; height: 6px; border-radius: 50%; background-color: currentColor;"></span>
+                            Online
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat message bubble log -->
+            <div id="chat-message-log" class="chat-messages">
+                <!-- Dynamically populated bubbles -->
+            </div>
+
+            <!-- Chat inputs footer -->
+            <div class="chat-input-area">
+                <button id="btn-emoji-trigger" class="emoji-trigger" title="Add Emoji">😊</button>
+                
+                <!-- Emoji Panel Grid Popover -->
+                <div id="emoji-popover" class="emoji-panel">
+                    <div class="emoji-item">👍</div>
+                    <div class="emoji-item">🔥</div>
+                    <div class="emoji-item">💪</div>
+                    <div class="emoji-item">🙌</div>
+                    <div class="emoji-item">👏</div>
+                    <div class="emoji-item">😎</div>
+                    <div class="emoji-item">😊</div>
+                    <div class="emoji-item">🥗</div>
+                    <div class="emoji-item">🍳</div>
+                    <div class="emoji-item">🍗</div>
+                    <div class="emoji-item">🏃‍♂️</div>
+                    <div class="emoji-item">💯</div>
+                </div>
+
+                <input type="text" id="chat-input" class="input-field" style="border-radius: 30px; padding: 10px 18px;" placeholder="Message..." autocomplete="off">
+                
+                <button id="btn-send-message" class="icon-btn" style="background: var(--color-primary); color: white; border: none; flex-shrink: 0;" title="Send">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(45deg);"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== CONFIG DRAWER (FIREBASE PANEL) ==================== -->
+        <div id="drawer-settings" class="drawer-overlay">
+            <div class="drawer-content">
+                <div class="drawer-header">
+                    <h3 class="drawer-title">Firebase Settings</h3>
+                    <span id="settings-mode-badge" class="mode-badge mock">Mock Demo Mode</span>
+                </div>
+                
+                <div class="form-group">
+                    <p style="font-size: 0.85rem; margin-bottom: 15px;">Configure real-time Firebase syncing, or leave empty to operate in local-storage mock mode.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="config-api-key">API Key</label>
+                    <input type="text" id="config-api-key" class="input-field" placeholder="AIzaSy...">
+                </div>
+
+                <div class="form-group">
+                    <label for="config-project-id">Project ID</label>
+                    <input type="text" id="config-project-id" class="input-field" placeholder="train-with-logic-abc">
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 24px;">
+                    <button id="btn-save-settings" class="btn-primary">Save Settings</button>
+                    <button id="btn-close-settings" class="btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ADD CLIENT MODAL ==================== -->
+        <div id="drawer-add-client" class="drawer-overlay">
+            <div class="drawer-content" style="bottom: auto; top: 10%;">
+                <div class="drawer-header">
+                    <h3 class="drawer-title">Add New Client</h3>
+                </div>
+                
+                <div class="form-group">
+                    <label for="add-client-name">Client Full Name</label>
+                    <input type="text" id="add-client-name" class="input-field" placeholder="e.g. Alisha">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-client-phone">Client Mobile Number</label>
+                    <input type="tel" id="add-client-phone" class="input-field" placeholder="e.g. +1987654321">
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 10px; margin-top: 24px;">
+                    <button id="btn-save-client" class="btn-primary">Add Client</button>
+                    <button id="btn-close-client-modal" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- App Logic Injection -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
